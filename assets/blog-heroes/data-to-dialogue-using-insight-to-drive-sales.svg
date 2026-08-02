@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Abstract focus-ring artwork in VeriGroup brand colours">
+<defs>
+  <radialGradient id="glow" cx="0.63" cy="0.42" r="0.9">
+    <stop offset="0" stop-color="#28C76F" stop-opacity="0.34"/>
+    <stop offset="0.55" stop-color="#1F9B58" stop-opacity="0.12"/>
+    <stop offset="1" stop-color="#14141A" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="1200" height="630" fill="#14141A"/>
+<rect width="1200" height="630" fill="url(#glow)"/>
+<circle cx="758" cy="263" r="108" fill="none" stroke="#28C76F" stroke-width="5" opacity="0.9"/><circle cx="758" cy="263" r="180" fill="none" stroke="#C8F455" stroke-width="3" opacity="0.55"/><circle cx="758" cy="263" r="241" fill="none" stroke="#28C76F" stroke-width="2" opacity="0.35"/><circle cx="758" cy="263" r="307" fill="none" stroke="#1F9B58" stroke-width="2" opacity="0.2"/><circle cx="758" cy="263" r="375" fill="none" stroke="#C8F455" stroke-width="1.5" opacity="0.12"/>
+<line x1="874" y1="401" x2="890" y2="421" stroke="#C8F455" stroke-width="4" stroke-linecap="round" opacity=".85"/><line x1="620" y1="379" x2="600" y2="395" stroke="#C8F455" stroke-width="4" stroke-linecap="round" opacity=".85"/><line x1="642" y1="125" x2="626" y2="105" stroke="#C8F455" stroke-width="4" stroke-linecap="round" opacity=".85"/><line x1="896" y1="147" x2="916" y2="131" stroke="#C8F455" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+<path d="M 530 374 A 254 254 0 0 1 647 35" fill="none" stroke="#28C76F" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+<circle cx="758" cy="263" r="7" fill="#C8F455"/>
+<g transform="translate(64,500) scale(0.8)" opacity=".9"><path fill="#C8F455" d="M70.27,1.32l-33.09,25.29,3.78.87c7.79,1.79,9.77,11.96,3.23,16.54l-17.28,12.12c-4.17,2.93-9.89,1.88-12.8-2.24l16.52,24.55c2.59,3.84,8.32,3.6,10.57-.45L79.46,9.27c3.27-5.88-3.84-12.04-9.19-7.95Z"/><path fill="#28C76F" d="M14.46,43.97l22.72-17.36-25.85-5.94c-8.09-1.86-14.33,7.08-9.79,14.03l12.36,18.93c.06.1.15.17.22.27l-1.03-1.53c-1.83-2.72-1.23-6.4,1.38-8.4Z"/><path fill="#1F9B58" d="M26.91,56.14l17.28-12.12c6.54-4.59,4.56-14.75-3.23-16.54l-3.78-.87-22.72,17.36c-2.61,1.99-3.21,5.67-1.38,8.4l1.03,1.53c2.92,4.13,8.63,5.17,12.8,2.24Z"/></g>
+</svg>

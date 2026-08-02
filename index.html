@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriGroup — Making performance real</title>
+<meta name="description" content="VeriGroup helps commercial teams and leaders uncover the truth behind performance — through realistic role play and evidence-led diagnostics that are meaningful, measurable and real.">
+<link rel="canonical" href="https://veri-group.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VeriGroup — Making performance real">
+<meta property="og:description" content="Realistic role play and evidence-led diagnostics that make development meaningful, measurable and real.">
+<meta property="og:image" content="https://veri-group.com/assets/photos/team-presenting.jpg">
+<link rel="icon" href="assets/logos/VeriGroup-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+/* ---------- Home page ---------- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--space-12);align-items:center;max-width:var(--container-max);margin:0 auto;padding:var(--space-16) var(--space-10) var(--space-12);}
+.hero h1{font-size:var(--fs-h-xxl);line-height:var(--lh-h-xxl);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:var(--space-4) 0 var(--space-5);}
+.hero p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--text-secondary);max-width:30em;font-weight:var(--fw-medium);}
+.hero__cta{display:flex;gap:var(--space-3);margin-top:var(--space-8);flex-wrap:wrap;}
+.hero__visual{position:relative;}
+.hero__photo{width:100%;border-radius:var(--radius-2xl);box-shadow:var(--shadow-lg);display:block;}
+.hero__badge{position:absolute;left:-22px;bottom:36px;background:var(--surface-card);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);padding:16px 20px;display:flex;align-items:center;gap:14px;}
+.hero__badge b{display:block;font-size:var(--fs-body-md);}
+.hero__badge span{font-size:var(--fs-body-sm);color:var(--text-secondary);}
+.hero__chip{position:absolute;right:-14px;top:28px;background:var(--gradient-brand);color:#fff;font-weight:var(--fw-bold);font-size:var(--fs-body-sm);padding:10px 16px;border-radius:var(--radius-pill);box-shadow:var(--shadow-brand);}
+.call{position:relative;border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-xl);background:var(--ink-800);aspect-ratio:4/3.4;}
+.call__main{position:absolute;inset:0;}
+.call__main img{width:100%;height:100%;object-fit:cover;object-position:center 22%;}
+.call__bar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(180deg,rgba(20,20,26,.6),transparent);}
+.call__live{display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:var(--fw-bold);font-size:var(--fs-body-sm);}
+.call__live .dot{width:9px;height:9px;border-radius:50%;background:#ff5a5a;animation:livepulse 2s var(--ease-standard) infinite;}
+.call__time{color:rgba(255,255,255,.85);font-weight:var(--fw-semibold);font-size:var(--fs-body-sm);font-variant-numeric:tabular-nums;}
+.call__tile-label{position:absolute;z-index:4;color:#fff;font-weight:var(--fw-bold);text-shadow:0 1px 6px rgba(0,0,0,.55);}
+.call__main .call__tile-label{left:18px;bottom:16px;font-size:var(--fs-body-md);}
+.call__self{position:absolute;right:16px;bottom:16px;width:36%;aspect-ratio:4/3;border-radius:var(--radius-md);overflow:hidden;border:2px solid rgba(255,255,255,.9);box-shadow:var(--shadow-lg);z-index:3;background:var(--ink-700);}
+.call__self img{width:100%;height:100%;object-fit:cover;}
+.call__self .call__tile-label{left:10px;bottom:8px;font-size:var(--fs-body-xs);}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(255,90,90,.55);}70%{box-shadow:0 0 0 7px rgba(255,90,90,0);}100%{box-shadow:0 0 0 0 rgba(255,90,90,0);}}
+.approach{background:var(--surface-page);}
+.approach__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);margin-top:var(--space-10);}
+.feature__ic{width:48px;height:48px;border-radius:var(--radius-md);background:color-mix(in srgb,var(--veri-blue) 12%,transparent);color:var(--veri-blue);display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-4);}
+.feature h3{font-size:var(--fs-h-xs);font-weight:var(--fw-bold);margin:0 0 var(--space-2);}
+.feature p{font-size:var(--fs-body-md);line-height:var(--lh-body-md);color:var(--text-secondary);margin:0;}
+.loop{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:var(--space-2);align-items:stretch;margin-top:var(--space-10);}
+.loop__step{position:relative;display:flex;flex-direction:column;gap:var(--space-2);background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);padding:var(--space-8) var(--space-8) var(--space-6);text-decoration:none;color:inherit;overflow:hidden;transition:box-shadow var(--dur-base) var(--ease-standard),transform var(--dur-base) var(--ease-standard),border-color var(--dur-base) var(--ease-standard);}
+.loop__step::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;}
+.loop__step--lens::before{background:var(--gradient-lens);}
+.loop__step--play::before{background:var(--gradient-play);}
+.loop__step--win::before{background:var(--gradient-cool);}
+.loop__step--win .loop__role,.loop__step--win .loop__tag{color:var(--veri-blue);}
+.loop__step--win .loop__list svg{color:var(--veri-blue);}
+.loop__step:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);border-color:var(--color-brand);}
+.loop__head{display:flex;align-items:center;gap:var(--space-2);}
+.loop__num{font-size:var(--fs-body-sm);font-weight:var(--fw-bold);letter-spacing:var(--tracking-wide);color:var(--text-brand);}
+.loop__role{font-size:var(--fs-body-xs);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--text-tertiary);}
+.loop__name{display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-2);}
+.loop__name h3{font-size:var(--fs-h-sm);font-weight:var(--fw-bold);margin:0;}
+.loop__tag{font-weight:var(--fw-semibold);color:var(--text-brand);font-size:var(--fs-body-lg);}
+.loop__blurb{color:var(--text-secondary);font-size:var(--fs-body-md);line-height:var(--lh-body-md);}
+.loop__list{list-style:none;margin:var(--space-3) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--space-2);}
+.loop__list li{display:flex;align-items:flex-start;gap:var(--space-2);font-size:var(--fs-body-md);line-height:var(--lh-body-md);color:var(--text-primary);}
+.loop__list svg{flex:none;color:var(--color-brand);margin-top:1px;}
+.loop__link{display:inline-flex;align-items:center;gap:6px;font-weight:var(--fw-semibold);color:var(--text-brand);font-size:var(--fs-body-md);margin-top:auto;padding-top:var(--space-5);text-decoration:none;}
+.loop__link svg{transition:transform var(--dur-fast) var(--ease-standard);}
+.loop__step:hover .loop__link svg{transform:translateX(3px);}
+.loop__conn{display:flex;align-items:center;justify-content:center;padding:0 var(--space-1);}
+.loop__conn-ic{width:46px;height:46px;border-radius:50%;background:var(--surface-card);border:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:center;color:var(--ink-600);box-shadow:var(--shadow-sm);}
+/* Stems + captions from cards to flow bar */
+.stems{display:grid;grid-template-columns:1fr 54px 1fr 54px 1fr;gap:var(--space-2);}
+.stem{display:flex;flex-direction:column;align-items:center;}
+.stem__dot{width:11px;height:11px;border-radius:50%;margin-top:var(--space-4);}
+.stem__line{width:2.5px;height:26px;}
+.stem--lens .stem__dot,.stem--lens .stem__line{background:var(--lens-green);}
+.stem--play .stem__dot,.stem--play .stem__line{background:var(--play-pink);}
+.stem--win .stem__dot,.stem--win .stem__line{background:var(--veri-blue);}
+.stem__caption{font-size:var(--fs-body-sm);font-weight:var(--fw-bold);text-align:center;max-width:260px;padding:var(--space-2) 0 var(--space-3);line-height:var(--lh-body-md);}
+.stem--lens .stem__caption{color:var(--lens-green-deep);}
+.stem--play .stem__caption{color:var(--play-pink-deep);}
+.stem--win .stem__caption{color:var(--veri-blue);}
+/* Chevron flow bar */
+.flowbar{display:grid;grid-template-columns:1fr 1fr 1fr;height:62px;}
+.flowbar__seg{position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:var(--fw-bold);letter-spacing:.14em;font-size:var(--fs-body-lg);}
+.flowbar__seg--understand{background:var(--lens-green);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%);border-radius:10px 0 0 10px;}
+.flowbar__seg--improve{background:var(--play-pink);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%,26px 50%);margin-left:-24px;padding-left:24px;}
+.flowbar__seg--win{background:var(--veri-blue);clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%,26px 50%);margin-left:-24px;padding-left:24px;}
+.loop__cycle{display:flex;align-items:center;gap:var(--space-3);margin:var(--space-10) auto 0;padding:20px 44px;border-radius:var(--radius-pill);background:var(--surface-page);border:1.5px solid var(--border-subtle);font-size:1.15rem;font-weight:var(--fw-bold);color:var(--text-primary);box-shadow:var(--shadow-md);max-width:900px;text-align:center;}
+.loop__cycle svg{flex:none;color:var(--veri-blue);}
+.proof{background:var(--surface-page);}
+.proof__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);margin-top:var(--space-10);}
+.quote__mark{color:var(--color-brand);opacity:.5;margin-bottom:var(--space-2);}
+.quote p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:var(--fw-semibold);margin:0 0 var(--space-4);}
+.quote span{font-size:var(--fs-body-sm);color:var(--text-tertiary);font-weight:var(--fw-semibold);}
+.cta{background:var(--gradient-cool);}
+.cta__inner{max-width:var(--container-max);margin:0 auto;padding:var(--space-16) var(--space-10);text-align:center;color:#fff;}
+.cta__inner h2{font-size:var(--fs-h-lg);line-height:var(--lh-h-lg);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:0 0 var(--space-6);}
+.cta__btns{display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap;}
+/* Audience fork */
+.fork{background:var(--surface-page);}
+.fork__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);margin-top:var(--space-10);}
+.fork__card{display:flex;flex-direction:column;gap:var(--space-3);background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);padding:var(--space-8);text-decoration:none;color:inherit;transition:box-shadow var(--dur-base) var(--ease-standard),transform var(--dur-base) var(--ease-standard),border-color var(--dur-base) var(--ease-standard);}
+.fork__card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);border-color:var(--color-brand);}
+.fork__ic{width:46px;height:46px;border-radius:var(--radius-md);background:color-mix(in srgb,var(--veri-blue) 12%,transparent);color:var(--veri-blue);display:flex;align-items:center;justify-content:center;}
+.fork__card h3{font-size:var(--fs-h-xs);font-weight:var(--fw-bold);margin:0;}
+.fork__card p{font-size:var(--fs-body-md);line-height:var(--lh-body-md);color:var(--text-secondary);margin:0;}
+.fork__link{display:inline-flex;align-items:center;gap:6px;font-weight:var(--fw-bold);color:var(--text-brand);font-size:var(--fs-body-md);margin-top:auto;padding-top:var(--space-4);}
+.fork__link svg{transition:transform var(--dur-fast) var(--ease-standard);}
+.fork__card:hover .fork__link svg{transform:translateX(3px);}
+.fork__cta{display:flex;justify-content:center;margin-top:var(--space-10);}
+/* Example projects */
+.cases__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-top:var(--space-10);padding:var(--space-2);}
+.case-tile{position:relative;text-align:left;font:inherit;color:inherit;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);cursor:pointer;overflow:hidden;padding:0;transition:box-shadow var(--dur-base) var(--ease-standard),transform var(--dur-base) var(--ease-standard),border-color var(--dur-base) var(--ease-standard);}
+.case-tile:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);border-color:var(--color-brand);}
+.case-tile::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gradient-brand);}
+.case-tile__body{display:flex;flex-direction:column;gap:var(--space-3);padding:2.25rem 2.25rem 2rem;height:100%;}
+.case-tile__head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);}
+.case-tile__title{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:0;text-wrap:balance;}
+.case-tile__sector{font-size:var(--fs-body-sm);line-height:var(--lh-body-md);color:var(--text-secondary);font-weight:var(--fw-medium);}
+.case-tile__more{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-body-sm);font-weight:var(--fw-bold);color:var(--text-brand);padding-top:var(--space-2);}
+.case-tile__more svg{transition:transform var(--dur-fast) var(--ease-standard);}
+.case-tile:hover .case-tile__more svg{transform:translateX(3px);}
+.case-live{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-body-xs);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--veri-blue-deep);background:color-mix(in srgb,var(--veri-blue) 13%,transparent);padding:4px 10px;border-radius:var(--radius-pill);}
+.case-live .dot{width:7px;height:7px;border-radius:50%;background:var(--veri-teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--veri-teal) 30%,transparent);}
+/* Case popout */
+.case-modal{width:min(560px,calc(100vw - 2*var(--space-6)));max-height:calc(100vh - 2*var(--space-8));border:none;border-radius:var(--radius-xl);padding:0;box-shadow:var(--shadow-xl);overflow:hidden;color:var(--text-primary);}
+.case-modal::backdrop{background:rgba(20,20,26,.55);backdrop-filter:blur(2px);}
+.case-modal__accent{height:4px;background:var(--gradient-brand);}
+.case-modal__inner{padding:var(--space-8);overflow-y:auto;max-height:calc(100vh - 2*var(--space-8) - 4px);}
+.case-modal__head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-6);}
+.case-modal__title{font-size:var(--fs-h-sm);line-height:var(--lh-h-sm);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:0;}
+.case-modal__meta{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-2);}
+.case-modal__close{appearance:none;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--border-subtle);background:var(--surface-card);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color var(--dur-fast) var(--ease-standard),border-color var(--dur-fast) var(--ease-standard);}
+.case-modal__close:hover{color:var(--text-primary);border-color:var(--border-strong);}
+.case-rows{display:flex;flex-direction:column;gap:var(--space-4);}
+.case-row{display:flex;flex-direction:column;gap:3px;}
+.case-row dt{font-size:var(--fs-body-xs);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:.02em;color:var(--text-tertiary);}
+.case-row dd{margin:0;font-size:var(--fs-body-md);line-height:var(--lh-body-md);color:var(--text-secondary);font-weight:var(--fw-medium);}
+.case-row--result dd{color:var(--text-primary);font-weight:var(--fw-semibold);}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:var(--space-10) var(--space-6) var(--space-8);gap:var(--space-10);}
+  .hero__badge{left:12px;}
+  .approach__grid{grid-template-columns:1fr;gap:var(--space-5);}
+  .loop{grid-template-columns:1fr;}
+  .loop__conn{padding:var(--space-1) 0;}
+  .loop__conn-ic svg{transform:rotate(90deg);}
+  .proof__grid{grid-template-columns:1fr;}
+  .fork__grid{grid-template-columns:1fr;}
+  .stems{display:none;}
+  .flowbar{grid-template-columns:1fr;height:auto;margin-top:var(--space-6);}
+  .flowbar__seg{height:52px;clip-path:none !important;margin:0 0 6px !important;border-radius:10px;padding-left:0 !important;}
+  .loop__cycle{padding:16px 24px;font-size:var(--fs-body-md);}
+  .cases__grid{grid-template-columns:1fr;}
+}
+@media (max-width:560px){
+  .cases__grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" data-screen-label="Home">
+  <a class="nav__logo" href="index.html" aria-label="VeriGroup home"><img src="assets/logos/VeriGroup-lockup.svg?v=3" alt="VeriGroup"></a>
+  <button class="nav__toggle" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+  <div class="nav__links">
+    <div class="nav__group">
+      <button class="nav__link nav__link--trigger" aria-haspopup="true" aria-expanded="false">Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav__menu" role="menu">
+        <a role="menuitem" href="veriplay.html"><b>VeriPlay</b><span>Role play. Made real.</span></a>
+        <a role="menuitem" href="verilens.html"><b>VeriLens</b><span>Seeing what's real.</span></a>
+      </div>
+    </div>
+    <div class="nav__group">
+      <button class="nav__link nav__link--trigger" aria-haspopup="true" aria-expanded="false">Who it's for <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav__menu" role="menu">
+        <a role="menuitem" href="professional-services.html"><b>Professional Services</b><span>Advisory &amp; consulting firms</span></a>
+        <a role="menuitem" href="product-commercial.html"><b>Product &amp; Commercial Teams</b><span>Sales &amp; customer success</span></a>
+        <a role="menuitem" href="enablement-ld.html"><b>Enablement &amp; L&amp;D</b><span>Capability that sticks</span></a>
+      </div>
+    </div>
+    <a class="nav__link" href="index.html#clients">Clients</a>
+    <a class="nav__link" href="about.html">About</a>
+    <a class="nav__link" href="blog.html">Blog</a>
+    <a class="nav__link" href="contact.html">Contact</a>
+    <div class="nav__cta"><a class="veri-btn veri-btn--primary veri-btn--sm" href="contact.html">Book an intro call</a></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <span class="eyebrow">Truth · Reality · Impact</span>
+    <h1>Making performance <span class="grad-text">real.</span></h1>
+    <p>VeriGroup helps commercial teams and leaders uncover the truth behind performance — and turn it into real growth. Through realistic role play and evidence-led diagnostics, we make development meaningful, measurable, and real.</p>
+    <div class="hero__cta">
+      <a class="veri-btn veri-btn--gradient veri-btn--lg" href="#solutions">Explore our solutions <span class="veri-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+  <div class="hero__visual">
+    <img class="hero__photo" src="assets/photos/steps-target.jpg" alt="Steady, incremental progress up the steps toward the goal — revealed through the VeriGroup lens">
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach section">
+  <div class="wrap">
+    <span class="eyebrow">The VeriGroup approach</span>
+    <h2 class="h2">Everything starts with truth and ends with performance.</h2>
+    <p class="lead">We combine real-world experience, behavioural insight and customer intelligence to deliver programmes that don’t just train — they transform.</p>
+    <div class="approach__grid">
+      <div class="feature">
+        <div class="feature__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></div>
+        <h3>Truth-led</h3>
+        <p>Uncovering what’s really happening in your teams, your conversations, and your customers’ minds.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Reality-based</h3>
+        <p>Learning and feedback from experienced executives who’ve lived those moments themselves.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg></div>
+        <h3>Impact-driven</h3>
+        <p>Measurable confidence, capability and commercial improvement — not theory.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS — the Lens ↔ Play loop -->
+<section class="section" id="solutions">
+  <div class="wrap">
+    <span class="eyebrow">How VeriGroup works</span>
+    <h2 class="h2">See what’s real. Then make it real.</h2>
+    <p class="lead">Our two products work as one continuous loop. VeriLens uncovers the truth behind your performance; VeriPlay turns that truth into capability you can measure — then we measure again. Insight and action, working together.</p>
+    <div class="loop">
+      <a class="loop__step loop__step--lens" href="verilens.html" data-brand="lens">
+        <div class="loop__head"><span class="loop__num">01</span><span class="loop__role">Diagnose</span></div>
+        <div class="loop__name"><span class="verimark" data-product="lens" data-size="38"></span><h3>VeriLens</h3></div>
+        <div class="loop__tag">Seeing what’s real.</div>
+        <p class="loop__blurb">A forensic diagnostic — data plus candid customer interviews run by senior execs — revealing why you really win, lose or stall.</p>
+        <ul class="loop__list">
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Data plus independent customer interviews</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Conducted by senior execs, not researchers</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>A clear, honest picture of what to fix</li>
+        </ul>
+        <span class="loop__link">Discover VeriLens <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <div class="loop__conn" aria-hidden="true">
+        <div class="loop__conn-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <a class="loop__step loop__step--play" href="veriplay.html" data-brand="play">
+        <div class="loop__head"><span class="loop__num">02</span><span class="loop__role">Improve</span></div>
+        <div class="loop__name"><span class="verimark" data-product="play" data-size="38"></span><h3>VeriPlay</h3></div>
+        <div class="loop__tag">Role play. Made real.</div>
+        <p class="loop__blurb">Immersive 1:1 role play with experienced executives — turning insight into the confidence and capability your team needs in the moments that matter.</p>
+        <ul class="loop__list">
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Tailored to your real scenarios and customers</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Live practice with senior role players</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Measured confidence and capability uplift</li>
+        </ul>
+        <span class="loop__link">Discover VeriPlay <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <div class="loop__conn" aria-hidden="true">
+        <div class="loop__conn-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="loop__step loop__step--win">
+        <div class="loop__head"><span class="loop__num">03</span><span class="loop__role">Win</span></div>
+        <div class="loop__name"><h3>Business benefits</h3></div>
+        <div class="loop__tag">What it delivers.</div>
+        <ul class="loop__list">
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Improved win rates on the opportunities that matter</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>More high-value, strategic conversations</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Increased deal size — positioned on value, not features</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Growth within existing accounts</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Confidence to engage higher, and hold the room when you get there</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Development of your future rainmakers and leaders</li>
+        </ul>
+      </div>
+    </div>
+    <!-- stems + captions -->
+    <div class="stems" aria-hidden="false">
+      <div class="stem stem--lens">
+        <div class="stem__dot"></div><div class="stem__line"></div>
+        <div class="stem__caption">Gain key “outside-in” insights on where to improve</div>
+      </div>
+      <div></div>
+      <div class="stem stem--play">
+        <div class="stem__dot"></div><div class="stem__line"></div>
+        <div class="stem__caption">Practise based on key insights</div>
+      </div>
+      <div></div>
+      <div class="stem stem--win">
+        <div class="stem__dot"></div><div class="stem__line"></div>
+        <div class="stem__caption">Measurable business results</div>
+      </div>
+    </div>
+    <!-- chevron flow bar -->
+    <div class="flowbar">
+      <div class="flowbar__seg flowbar__seg--understand">UNDERSTAND</div>
+      <div class="flowbar__seg flowbar__seg--improve">IMPROVE</div>
+      <div class="flowbar__seg flowbar__seg--win">WIN</div>
+    </div>
+    <div class="loop__cycle"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>Measurable improvements seen in as little as 4–6 weeks that feed the next cycle</div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR — audience fork -->
+<section class="fork section">
+  <div class="wrap">
+    <span class="eyebrow">Who it's for</span>
+    <h2 class="h2">Built for the people in the room.</h2>
+    <p class="lead">Where do you fit? See how we help teams like yours turn senior conversations into commercial results.</p>
+    <div class="fork__grid">
+      <a class="fork__card" href="professional-services.html">
+        <div class="fork__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Professional services &amp; consulting</h3>
+        <p>Advisory, consulting and professional-services firms whose people win and grow work through senior, high-trust client conversations.</p>
+        <span class="fork__link">See how we help <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="fork__card" href="product-commercial.html">
+        <div class="fork__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Solution sellers &amp; customer success</h3>
+        <p>Solution sellers, account managers and customer success teams in product and commercial businesses, where one conversation moves the whole deal or renewal.</p>
+        <span class="fork__link">See how we help <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="fork__card" href="enablement-ld.html">
+        <div class="fork__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6"/><path d="M6 20V10"/><path d="M18 20V4"/></svg></div>
+        <h3>Enablement &amp; L&amp;D leaders</h3>
+        <p>Leaders building real commercial capability in a practical, high-impact way that finally sticks — with the evidence to prove it worked.</p>
+        <span class="fork__link">See how we help <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+    <div class="fork__cta"><a class="veri-btn veri-btn--primary veri-btn--lg" href="contact.html">Book an intro call</a></div>
+  </div>
+</section>
+
+<!-- EXAMPLE PROJECTS -->
+<section class="section" id="clients">
+  <div class="wrap">
+    <span class="eyebrow">Example projects</span>
+    <h2 class="h2">A sample of the work we've delivered.</h2>
+    <div class="cases__grid">
+
+      <button class="case-tile" type="button" data-case="case1" aria-haspopup="dialog">
+        <span class="case-tile__body">
+          <span class="case-tile__head"><span class="case-tile__title">Preparing senior consultants to win business development conversations at the top table</span></span>
+          <span class="case-tile__sector">Specialist executive search — senior appointments</span>
+          <span class="case-tile__more">View details <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>
+
+      <button class="case-tile" type="button" data-case="case2" aria-haspopup="dialog">
+        <span class="case-tile__body">
+          <span class="case-tile__head"><span class="case-tile__title">Building researchers' confidence to hold effective conversations with senior candidates</span></span>
+          <span class="case-tile__sector">Specialist executive search — research team</span>
+          <span class="case-tile__more">View details <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>
+
+      <button class="case-tile" type="button" data-case="case3" aria-haspopup="dialog">
+        <span class="case-tile__body">
+          <span class="case-tile__head"><span class="case-tile__title">Leading CxO conversations with structure and confidence, not technical detail</span></span>
+          <span class="case-tile__sector">Global consulting firm — HR, benefits &amp; investment consulting (20,000+ employees)</span>
+          <span class="case-tile__more">View details <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>
+
+      <button class="case-tile" type="button" data-case="case4" aria-haspopup="dialog">
+        <span class="case-tile__body">
+          <span class="case-tile__head"><span class="case-tile__title">Shifting enterprise sales conversations from product features to value and ROI</span></span>
+          <span class="case-tile__sector">Global software company — HR / workforce technology (15,000+ employees)</span>
+          <span class="case-tile__more">View details <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- CASE POPOUTS -->
+<dialog class="case-modal" id="case1" aria-labelledby="case1-t">
+  <div class="case-modal__accent"></div>
+  <div class="case-modal__inner">
+    <div class="case-modal__head">
+      <h3 class="case-modal__title" id="case1-t">Preparing senior consultants to win business development conversations at the top table</h3>
+      <button class="case-modal__close" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+    </div>
+    <dl class="case-rows">
+      <div class="case-row"><dt>Sector</dt><dd>Specialist executive search firm (senior appointments)</dd></div>
+      <div class="case-row"><dt>Size</dt><dd>6 participants; multi-stage role play with weekly coaching</dd></div>
+      <div class="case-row"><dt>Challenge</dt><dd>Manage stakeholders and navigate the squeeze between candidate and client — keeping momentum and confidence through difficult conversations.</dd></div>
+      <div class="case-row case-row--result"><dt>Result</dt><dd>Participants rated confidence applying the skills ~5/5 and ~9/10 on likelihood to recommend, reporting immediate change — stronger candidate rapport, more structure and a warmer tone in client calls, and better management of candidate/client expectations.</dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<dialog class="case-modal" id="case2" aria-labelledby="case2-t">
+  <div class="case-modal__accent"></div>
+  <div class="case-modal__inner">
+    <div class="case-modal__head">
+      <h3 class="case-modal__title" id="case2-t">Building researchers' confidence to hold effective conversations with senior candidates</h3>
+      <button class="case-modal__close" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+    </div>
+    <dl class="case-rows">
+      <div class="case-row"><dt>Sector</dt><dd>Specialist executive search firm — research team</dd></div>
+      <div class="case-row"><dt>Size</dt><dd>Short, sharp 2-stage programme for researchers</dd></div>
+      <div class="case-row"><dt>Challenge</dt><dd>Build researchers' confidence and candidate-management skills — increase candidate engagement, surface blockers and challenges early, and handle objections.</dd></div>
+      <div class="case-row case-row--result"><dt>Result</dt><dd>Researchers built confidence managing candidates and keeping engagement and momentum through the process.</dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<dialog class="case-modal" id="case3" aria-labelledby="case3-t">
+  <div class="case-modal__accent"></div>
+  <div class="case-modal__inner">
+    <div class="case-modal__head">
+      <h3 class="case-modal__title" id="case3-t">Leading CxO conversations with structure and confidence, not technical detail</h3>
+      <button class="case-modal__close" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+    </div>
+    <dl class="case-rows">
+      <div class="case-row"><dt>Sector</dt><dd>Global consulting firm, 20,000+ employees (HR, benefits &amp; investment consulting)</dd></div>
+      <div class="case-row"><dt>Size</dt><dd>Two cohorts of ~3 consultants; 4-stage programme with two CxOs (CFO &amp; HRD) and weekly coaching</dd></div>
+      <div class="case-row"><dt>Challenge</dt><dd>Lead senior CxO conversations with structure and confidence rather than defaulting to technical detail.</dd></div>
+      <div class="case-row case-row--result"><dt>Result</dt><dd>In participant feedback, confidence in CxO conversations rose from ~5/10 to ~8/10 and every respondent would recommend the programme — with lasting gains in questioning technique, “mini-commitments,” commercial storytelling and confident framing.</dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<dialog class="case-modal" id="case4" aria-labelledby="case4-t">
+  <div class="case-modal__accent"></div>
+  <div class="case-modal__inner">
+    <div class="case-modal__head">
+      <h3 class="case-modal__title" id="case4-t">Shifting enterprise sales conversations from product features to value and ROI</h3>
+      <button class="case-modal__close" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+    </div>
+    <dl class="case-rows">
+      <div class="case-row"><dt>Sector</dt><dd>Global software company, 15,000+ employees (HR / workforce technology)</dd></div>
+      <div class="case-row"><dt>Size</dt><dd>Enterprise sales team; 4-stage programme with C-suite calls (CHRO, CIO, CFO)</dd></div>
+      <div class="case-row"><dt>Challenge</dt><dd>Hold credible C-suite conversations and shift from product features to value, ROI and gravitas.</dd></div>
+      <div class="case-row case-row--result"><dt>Result</dt><dd>In participant feedback, confidence rose to ~9/10 including strong gains from initially sceptical sellers — with commercial storytelling, ROI-first framing and executive gravitas cited as key takeaways.</dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var tiles = document.querySelectorAll('.case-tile');
+  tiles.forEach(function(t){
+    t.addEventListener('click', function(){
+      var d = document.getElementById(t.getAttribute('data-case'));
+      if(d && d.showModal) d.showModal();
+    });
+  });
+  document.querySelectorAll('.case-modal').forEach(function(d){
+    d.querySelector('[data-close]').addEventListener('click', function(){ d.close(); });
+    d.addEventListener('click', function(e){
+      var r = d.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+    });
+  });
+})();
+</script>
+
+<!-- PROOF -->
+<section class="proof section">
+  <div class="wrap">
+    <span class="eyebrow">Proof in practice</span>
+    <h2 class="h2">Real results from real people.</h2>
+    <div class="proof__grid">
+      <div class="veri-card veri-card--elevated"><div class="veri-card__body"><div class="quote">
+        <div class="quote__mark"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 7h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2H7zm8 0h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2h-2z"/></svg></div>
+        <p>The most useful and realistic development programme we’ve ever run.</p>
+        <span>VP Sales, Enterprise SaaS</span>
+      </div></div></div>
+      <div class="veri-card veri-card--elevated"><div class="veri-card__body"><div class="quote">
+        <div class="quote__mark"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 7h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2H7zm8 0h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2h-2z"/></svg></div>
+        <p>We finally understood how customers really saw us — and how to fix it.</p>
+        <span>Chief Commercial Officer</span>
+      </div></div></div>
+      <div class="veri-card veri-card--elevated"><div class="veri-card__body"><div class="quote">
+        <div class="quote__mark"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 7h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2H7zm8 0h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2h-2z"/></svg></div>
+        <p>The coaching was powerful, practical, and instantly usable.</p>
+        <span>Account Director</span>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta__inner">
+    <h2>Ready to see how real performance feels?</h2>
+    <div class="cta__btns">
+      <a class="veri-btn veri-btn--on-dark veri-btn--lg" href="#solutions">Explore our solutions</a>
+      <a class="veri-btn veri-btn--ghost-light veri-btn--lg" href="contact.html">Book a short call</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <img src="assets/logos/VeriGroup-lockup-light.svg" alt="VeriGroup">
+      <div class="footer__tag">Making performance real — through realistic role play and evidence-led diagnostics.</div>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Solutions</div>
+      <a href="veriplay.html">VeriPlay</a>
+      <a href="verilens.html">VeriLens</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Company</div>
+      <a href="about.html">About us</a>
+      <a href="veriplayers.html">VeriPlayers</a>
+      <a href="blog.html">Blogs &amp; News</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Legal</div>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="cookies.html">Cookie Policy</a>
+    </div>
+  </div>
+  <div class="footer__rule">
+    <span class="veri-id"><span class="verimark" data-product="light" data-size="18"></span> © VeriGroup 2026</span>
+    <span><a href="mailto:info@veri-group.com">info@veri-group.com</a> · <a href="tel:+443334440418">+44 333 444 0418</a> · Based in the UK, working globally.</span>
+  </div>
+  <p class="footer__legal">VeriGroup Limited — registered in England &amp; Wales, company no. 16591531. Registered office: 167–169 Great Portland Street, London, W1W 5PF.</p>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

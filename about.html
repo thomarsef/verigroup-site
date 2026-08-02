@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Real people. Real experience. Real results. | VeriGroup</title>
+<meta name="description" content="VeriGroup combines the insight of senior business leaders with the precision of data and diagnostics to help teams and individuals perform at their best — in the moments that matter most.">
+<link rel="icon" href="assets/logos/VeriGroup-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.ahero{position:relative;overflow:hidden;background:var(--surface-card);}
+.ahero::before{content:"";position:absolute;inset:0;background:radial-gradient(110% 120% at 50% -20%,color-mix(in srgb,var(--color-brand) 10%,transparent),transparent 55%);pointer-events:none;}
+.ahero__inner{position:relative;max-width:var(--container-max);margin:0 auto;padding:var(--space-16) var(--space-10) var(--space-12);text-align:center;}
+.ahero h1{font-size:var(--fs-h-xl);line-height:var(--lh-h-xl);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:var(--space-4) auto var(--space-5);max-width:16ch;}
+.ahero p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--text-secondary);max-width:52ch;margin:0 auto;font-weight:var(--fw-medium);}
+.ahero__media{margin-top:var(--space-12);border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-xl);aspect-ratio:16/8;}
+.ahero__media img{width:100%;height:100%;object-fit:cover;object-position:center 32%;}
+
+.intro__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--space-16);align-items:start;}
+.intro__grid h2{font-size:var(--fs-h-md);line-height:var(--lh-h-md);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:var(--space-3) 0 0;}
+.intro__body p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--text-secondary);margin:0 0 var(--space-5);}
+.intro__body p strong{color:var(--text-primary);font-weight:var(--fw-bold);}
+
+/* founders */
+.founders{background:var(--surface-page);}
+.founders__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8);margin-top:var(--space-10);}
+.founder{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-2xl);overflow:hidden;display:flex;flex-direction:column;}
+.founder__photo{aspect-ratio:4/5;overflow:hidden;background:var(--grey-100);}
+.founder__photo img{width:100%;height:100%;object-fit:cover;}
+.founder__body{padding:var(--space-8);}
+.founder__name{font-size:var(--fs-h-xs);font-weight:var(--fw-bold);margin:0;}
+.founder__role{display:inline-block;font-size:var(--fs-body-sm);font-weight:var(--fw-bold);color:var(--text-brand);margin:var(--space-1) 0 var(--space-4);}
+.founder__bio{font-size:var(--fs-body-md);line-height:var(--lh-body-md);color:var(--text-secondary);margin:0;}
+.founder__bio + .founder__bio{margin-top:var(--space-3);}
+
+/* what we do — two disciplines */
+.disc__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-top:var(--space-10);}
+.disc{position:relative;border:1px solid var(--border-subtle);border-radius:var(--radius-2xl);padding:var(--space-8);background:var(--surface-card);overflow:hidden;}
+.disc::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;}
+.disc--rp::before{background:var(--gradient-play);}
+.disc--di::before{background:var(--gradient-lens);}
+.disc__k{font-size:var(--fs-body-sm);font-weight:var(--fw-bold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--text-tertiary);}
+.disc h3{font-size:var(--fs-h-xs);font-weight:var(--fw-bold);margin:var(--space-2) 0 var(--space-3);}
+.disc > p{font-size:var(--fs-body-md);line-height:var(--lh-body-md);color:var(--text-secondary);margin:0 0 var(--space-6);}
+.disc__prod{display:flex;flex-direction:column;gap:var(--space-3);}
+.disc__row{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-4);border-radius:var(--radius-lg);background:var(--surface-page);}
+.disc__row .verimark{flex:none;margin-top:2px;}
+.disc__row b{display:block;font-size:var(--fs-body-md);}
+.disc__row span{font-size:var(--fs-body-sm);color:var(--text-secondary);line-height:var(--lh-body-sm);}
+
+/* philosophy */
+.phil{background:var(--ink-900);color:#fff;}
+.phil .eyebrow{color:var(--color-brand-accent);}
+.phil h2{color:#fff;}
+.phil__list{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-3) var(--space-10);margin-top:var(--space-10);}
+.phil__item{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-5) 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:var(--fs-body-lg);font-weight:var(--fw-semibold);}
+.phil__item svg{flex:none;color:var(--color-brand-accent);margin-top:3px;}
+
+/* clients */
+.clients__inner{max-width:54ch;}
+.clients__inner h2{font-size:var(--fs-h-md);line-height:var(--lh-h-md);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:var(--space-3) 0 var(--space-5);}
+.clients__inner p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--text-secondary);}
+
+.cta{background:var(--gradient-cool);}
+.cta__inner{max-width:var(--container-max);margin:0 auto;padding:var(--space-16) var(--space-10);text-align:center;color:#fff;}
+.cta__inner h2{font-size:var(--fs-h-lg);line-height:var(--lh-h-lg);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:0 0 var(--space-6);}
+.cta__btns{display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap;}
+
+@media (max-width:900px){
+  .ahero__inner{padding:var(--space-10) var(--space-6) var(--space-8);}
+  .ahero__media{aspect-ratio:4/3;}
+  .intro__grid{grid-template-columns:1fr;gap:var(--space-6);}
+  .founders__grid{grid-template-columns:1fr;}
+  .disc__grid{grid-template-columns:1fr;}
+  .phil__list{grid-template-columns:1fr;gap:0;}
+}
+</style>
+</head>
+<body data-brand="group">
+
+<!-- NAV -->
+<nav class="nav" data-screen-label="About">
+  <a class="nav__logo" href="index.html" aria-label="VeriGroup home"><img src="assets/logos/VeriGroup-lockup.svg?v=3" alt="VeriGroup"></a>
+  <button class="nav__toggle" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+  <div class="nav__links">
+    <div class="nav__group">
+      <button class="nav__link nav__link--trigger" aria-haspopup="true" aria-expanded="false">Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav__menu" role="menu">
+        <a role="menuitem" href="veriplay.html"><b>VeriPlay</b><span>Role play. Made real.</span></a>
+        <a role="menuitem" href="verilens.html"><b>VeriLens</b><span>Seeing what's real.</span></a>
+      </div>
+    </div>
+    <div class="nav__group">
+      <button class="nav__link nav__link--trigger" aria-haspopup="true" aria-expanded="false">Who it's for <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav__menu" role="menu">
+        <a role="menuitem" href="professional-services.html"><b>Professional Services</b><span>Advisory &amp; consulting firms</span></a>
+        <a role="menuitem" href="product-commercial.html"><b>Product &amp; Commercial Teams</b><span>Sales &amp; customer success</span></a>
+        <a role="menuitem" href="enablement-ld.html"><b>Enablement &amp; L&amp;D</b><span>Capability that sticks</span></a>
+      </div>
+    </div>
+    <a class="nav__link" href="index.html#clients">Clients</a>
+    <a class="nav__link nav__link--active" href="about.html">About</a>
+    <a class="nav__link" href="blog.html">Blog</a>
+    <a class="nav__link" href="contact.html">Contact</a>
+    <div class="nav__cta"><a class="veri-btn veri-btn--primary veri-btn--sm" href="contact.html">Book an intro call</a></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="ahero">
+  <div class="ahero__inner">
+    <span class="eyebrow">About VeriGroup</span>
+    <h1>Real people. Real experience. <span class="grad-text">Real results.</span></h1>
+    <p>VeriGroup was founded on a simple belief: that commercial improvement only happens when you uncover the truth and make it real.</p>
+    <div class="ahero__media">
+      <img src="assets/photos/verilens-diagnostic.jpg" alt="A VeriGroup professional at work">
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section class="section">
+  <div class="wrap">
+    <div class="intro__grid">
+      <div>
+        <span class="eyebrow">Who we are</span>
+        <h2>Senior leaders who've lived the moments they now help others navigate.</h2>
+      </div>
+      <div class="intro__body">
+        <p>VeriGroup brings together senior professionals who have spent their careers leading, selling, financing and delivering growth in real businesses.</p>
+        <p>We combine the insight of senior business leaders with the precision of data and diagnostics — replacing generic training and surface-level insight with <strong>practical, truth-based improvement that drives real performance.</strong></p>
+        <p>We don't rely on theory or classroom teaching. Everything we do comes from experience — what works, what doesn't, and how to build sustainable capability and confidence in the real world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section class="founders section">
+  <div class="wrap">
+    <span class="eyebrow">Meet the founders</span>
+    <h2 class="h2">The people behind VeriGroup.</h2>
+    <div class="founders__grid">
+      <article class="founder">
+        <div class="founder__photo"><img src="assets/photos/founder-tom.jpg?v=4" alt="Tom Fitzgerald" style="object-position:center center;"></div>
+        <div class="founder__body">
+          <h3 class="founder__name">Tom Fitzgerald</h3>
+          <span class="founder__role">Founder</span>
+          <p class="founder__bio">Tom brings deep expertise in finance, business management, growth strategy and operational leadership. Having worked across multiple industries and ownership structures — managing M&amp;A, start-ups, scaling and crisis management — he specialises in helping organisations scale effectively, aligning commercial goals, financial discipline and human capability.</p>
+          <p class="founder__bio">At VeriGroup, Tom oversees financial and operational management, and the collaborative design of the VeriPlay scenarios. He is also an Insights Practitioner and leads the integration of Insights into delivery.</p>
+        </div>
+      </article>
+      <article class="founder">
+        <div class="founder__photo"><img src="assets/photos/founder-andrew.jpg?v=4" alt="Andrew Jackson-Proes" style="object-position:center center;"></div>
+        <div class="founder__body">
+          <h3 class="founder__name">Andrew Jackson-Proes</h3>
+          <span class="founder__role">Founder</span>
+          <p class="founder__bio">Andrew is a seasoned commercial leader with a proven track record in driving revenue growth, customer engagement and executive-level sales capability. Across his career he has held senior commercial roles in a range of industries, leading high-performing teams and navigating complex customer and stakeholder relationships.</p>
+          <p class="founder__bio">At VeriGroup, Andrew leads Customer Success and programme delivery, and uses his experience to drive the diagnostic and strategic side of the business — designing frameworks, uncovering commercial insight and ensuring every engagement translates into measurable impact.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">What we do</span>
+    <h2 class="h2">Two connected disciplines. One view of truth.</h2>
+    <p class="lead">We make performance real by pairing independent, evidence-led insight with immersive development — together giving a complete view of people, process and perception.</p>
+    <div class="disc__grid">
+      <div class="disc disc--di">
+        <div class="disc__k">Discipline 01</div>
+        <h3>Diagnostics &amp; insight</h3>
+        <p>Independent, evidence-based analysis of what drives or hinders growth in your commercial model.</p>
+        <div class="disc__prod">
+          <a class="disc__row" href="verilens.html" style="text-decoration:none;color:inherit;"><span class="verimark" data-product="lens" data-size="30"></span><div><b>VeriLens</b><span>A forensic review of performance and customer perception — why you really win, lose or stall.</span></div></a>
+        </div>
+      </div>
+      <div class="disc disc--rp">
+        <div class="disc__k">Discipline 02</div>
+        <h3>Role play &amp; development</h3>
+        <p>Immersive, 1:1 programmes that improve effectiveness in the real customer and leadership conversations that decide commercial outcomes.</p>
+        <div class="disc__prod">
+          <a class="disc__row" href="veriplay.html" style="text-decoration:none;color:inherit;"><span class="verimark" data-product="play" data-size="30"></span><div><b>VeriPlay</b><span>Mastering senior sales and stakeholder conversations through live role play.</span></div></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERIPLAYERS -->
+<section class="section" style="background:var(--surface-page);">
+  <div class="wrap">
+    <div class="intro__grid">
+      <div>
+        <span class="eyebrow">The people who make it real</span>
+        <h2>Meet the VeriPlayers.</h2>
+      </div>
+      <div class="intro__body">
+        <p>Every VeriPlay session is delivered by a <strong>VeriPlayer</strong> — a senior professional who has actually lived the conversations we recreate. They're not actors working from a brief; they're experienced executives who react exactly as a real buyer, board member or stakeholder would.</p>
+        <p>It's why the practice feels true and the feedback carries real weight — and it's a big part of what makes VeriPlay develop people so quickly. The moment is real, so the learning sticks.</p>
+        <a class="veri-btn veri-btn--primary veri-btn--lg" href="veriplayers.html" style="margin-top:var(--space-2);">Become a VeriPlayer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="phil section">
+  <div class="wrap">
+    <span class="eyebrow">Our philosophy</span>
+    <h2 class="h2">What we believe.</h2>
+    <div class="phil__list">
+      <div class="phil__item"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Growth starts with truth.</div>
+      <div class="phil__item"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Learning should feel real, not rehearsed.</div>
+      <div class="phil__item"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Honest feedback drives the best development.</div>
+      <div class="phil__item"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Evidence should guide every improvement.</div>
+      <div class="phil__item"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>People perform best when treated like peers, not participants.</div>
+      <div class="phil__item"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Improvement should always be visible.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="section" style="background:var(--surface-page);">
+  <div class="wrap">
+    <div class="clients__inner">
+      <span class="eyebrow">Our clients</span>
+      <h2>From ambitious scale-ups to global enterprises.</h2>
+      <p>We work across technology, consulting, professional services and industrials. Our clients share a common goal — to develop their people, improve their performance, and base their decisions on truth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta__inner">
+    <h2>Ready to make performance real?</h2>
+    <div class="cta__btns">
+      <a class="veri-btn veri-btn--on-dark veri-btn--lg" href="veriplay.html">Explore our products</a>
+      <a class="veri-btn veri-btn--ghost-light veri-btn--lg" href="contact.html">Book an intro call</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <img src="assets/logos/VeriGroup-lockup-light.svg" alt="VeriGroup">
+      <div class="footer__tag">Making performance real — through realistic role play and evidence-led diagnostics.</div>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Solutions</div>
+      <a href="veriplay.html">VeriPlay</a>
+      <a href="verilens.html">VeriLens</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Company</div>
+      <a href="about.html">About us</a>
+      <a href="veriplayers.html">VeriPlayers</a>
+      <a href="blog.html">Blogs &amp; News</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Legal</div>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="cookies.html">Cookie Policy</a>
+    </div>
+  </div>
+  <div class="footer__rule">
+    <span class="veri-id"><span class="verimark" data-product="light" data-size="18"></span> © VeriGroup 2026</span>
+    <span><a href="mailto:info@veri-group.com">info@veri-group.com</a> · <a href="tel:+443334440418">+44 333 444 0418</a> · Based in the UK, working globally.</span>
+  </div>
+  <p class="footer__legal">VeriGroup Limited — registered in England &amp; Wales, company no. 16591531. Registered office: 167–169 Great Portland Street, London, W1W 5PF.</p>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Enablement & L&D Leaders — VeriGroup</title>
+<meta name="description" content="VeriGroup helps enablement and L&D leaders build real commercial capability that sticks — with the evidence and measurable uplift to prove it worked.">
+<link rel="canonical" href="https://veri-group.com/enablement-ld.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="For Enablement & L&D Leaders — VeriGroup">
+<meta property="og:description" content="VeriGroup helps enablement and L&D leaders build real commercial capability that sticks — with the evidence and measurable uplift to prove it worked.">
+<meta property="og:image" content="https://veri-group.com/assets/photos/steps-target.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="For Enablement & L&D Leaders — VeriGroup">
+<meta name="twitter:description" content="VeriGroup helps enablement and L&D leaders build real commercial capability that sticks — with the evidence and measurable uplift to prove it worked.">
+<link rel="icon" href="assets/logos/VeriGroup-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.ahero{position:relative;overflow:hidden;background:var(--surface-card);}
+.ahero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 88% -10%,color-mix(in srgb,var(--veri-blue) 12%,transparent),transparent 55%);pointer-events:none;}
+.ahero__grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:var(--space-12);align-items:center;max-width:var(--container-max);margin:0 auto;padding:var(--space-16) var(--space-10) var(--space-12);}
+.ahero h1{font-size:var(--fs-h-xl);line-height:var(--lh-h-xl);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:var(--space-4) 0 var(--space-5);max-width:20ch;text-wrap:balance;}
+.ahero .sub{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--text-secondary);max-width:38em;font-weight:var(--fw-medium);}
+.ahero__cta{margin-top:var(--space-8);}
+.lens-motif{position:relative;aspect-ratio:1/1;width:100%;max-width:440px;margin-left:auto;}
+.lens-glow{position:absolute;inset:20%;border-radius:50%;background:var(--gradient-brand);opacity:.14;}
+.lens-ring{position:absolute;border-radius:50%;border:2px solid color-mix(in srgb,var(--veri-blue) 20%,transparent);}
+.lens-cross{position:absolute;background:color-mix(in srgb,var(--veri-blue) 20%,transparent);}
+.lens-tick{position:absolute;top:50%;left:50%;transform:translate(-46%,-50%);}
+.problems{background:var(--surface-page);}
+.problems__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:var(--space-10);}
+.problem{display:flex;gap:var(--space-4);align-items:flex-start;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:var(--space-6);}
+.problem__ic{flex:none;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--veri-blue) 12%,transparent);color:var(--veri-blue);display:flex;align-items:center;justify-content:center;}
+.problem p{margin:0;font-size:var(--fs-body-md);line-height:var(--lh-body-md);color:var(--text-primary);font-weight:var(--fw-medium);}
+.hh__loop{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--space-2);align-items:stretch;margin-top:var(--space-10);}
+.hh__step{position:relative;display:flex;flex-direction:column;gap:var(--space-1);background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);padding:var(--space-8) var(--space-8) var(--space-6);overflow:hidden;}
+.hh__step::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;}
+.hh__step--lens::before{background:var(--gradient-lens);}
+.hh__step--play::before{background:var(--gradient-play);}
+.hh__role{font-size:var(--fs-body-xs);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--text-tertiary);}
+.hh__name{display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-1);}
+.hh__name h3{font-size:var(--fs-h-sm);font-weight:var(--fw-bold);margin:0;}
+.hh__step p{color:var(--text-secondary);font-size:var(--fs-body-md);line-height:var(--lh-body-md);margin:var(--space-3) 0 0;}
+.hh__link{display:inline-flex;align-items:center;gap:6px;font-weight:var(--fw-bold);color:var(--text-brand);font-size:var(--fs-body-md);margin-top:auto;padding-top:var(--space-5);text-decoration:none;}
+.hh__link svg{transition:transform var(--dur-fast) var(--ease-standard);}
+.hh__link:hover svg{transform:translateX(3px);}
+.hh__conn{display:flex;align-items:center;justify-content:center;padding:0 var(--space-1);}
+.hh__conn-ic{width:46px;height:46px;border-radius:50%;background:var(--surface-card);border:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:center;color:var(--ink-600);box-shadow:var(--shadow-sm);}
+.outputs{background:var(--surface-page);}
+.outputs__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);margin-top:var(--space-10);}
+.output-card{display:flex;flex-direction:column;gap:var(--space-3);background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:var(--space-8);}
+.output-card__ic{width:46px;height:46px;border-radius:var(--radius-md);background:color-mix(in srgb,var(--veri-blue) 12%,transparent);color:var(--veri-blue);display:flex;align-items:center;justify-content:center;}
+.output-card h3{font-size:var(--fs-h-xs);font-weight:var(--fw-bold);margin:0;}
+.output-card p{font-size:var(--fs-body-md);line-height:var(--lh-body-md);color:var(--text-secondary);margin:0;}
+.changes{background:var(--ink-900);color:#fff;}
+.changes .eyebrow{color:var(--color-brand-accent);}
+.changes h2{color:#fff;}
+.changes__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4) var(--space-10);margin-top:var(--space-10);}
+.changes__row{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-4) 0;border-bottom:1px solid rgba(255,255,255,.1);}
+.changes__row svg{flex:none;color:var(--color-brand-accent);margin-top:2px;}
+.changes__row span{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:var(--fw-medium);color:rgba(255,255,255,.92);}
+.changes__note{margin-top:var(--space-8);display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-body-sm);color:var(--grey-400);font-weight:var(--fw-semibold);border:1px dashed rgba(255,255,255,.25);border-radius:var(--radius-pill);padding:8px 16px;}
+.cta{background:var(--gradient-cool);}
+.cta__inner{max-width:var(--container-max);margin:0 auto;padding:var(--space-16) var(--space-10);text-align:center;color:#fff;}
+.cta__inner h2{font-size:var(--fs-h-lg);line-height:var(--lh-h-lg);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:0 0 var(--space-6);}
+.cta__btns{display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap;}
+@media (max-width:900px){
+  .ahero__grid{grid-template-columns:1fr;padding:var(--space-10) var(--space-6) var(--space-8);gap:var(--space-8);}
+  .lens-motif{max-width:340px;margin:0 auto;}
+  .problems__grid{grid-template-columns:1fr;}
+  .outputs__grid{grid-template-columns:1fr;}
+  .hh__loop{grid-template-columns:1fr;}
+  .hh__conn-ic svg{transform:rotate(90deg);}
+  .changes__grid{grid-template-columns:1fr;gap:0;}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"Commercial performance development","provider":{"@type":"Organization","name":"VeriGroup","url":"https://veri-group.com"},"name":"For Enablement & L&D Leaders — VeriGroup","description":"VeriGroup helps enablement and L&D leaders build real commercial capability that sticks — with the evidence and measurable uplift to prove it worked.","areaServed":"GB","audience":{"@type":"Audience","audienceType":"For enablement & L&D leaders"}}</script>
+</head>
+<body data-brand="group">
+
+<nav class="nav" data-screen-label="Enablement & L&D">
+  <a class="nav__logo" href="index.html" aria-label="VeriGroup home"><img src="assets/logos/VeriGroup-lockup.svg?v=3" alt="VeriGroup"></a>
+  <button class="nav__toggle" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+  <div class="nav__links">
+    <div class="nav__group">
+      <button class="nav__link nav__link--trigger" aria-haspopup="true" aria-expanded="false">Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav__menu" role="menu">
+        <a role="menuitem" href="veriplay.html"><b>VeriPlay</b><span>Role play. Made real.</span></a>
+        <a role="menuitem" href="verilens.html"><b>VeriLens</b><span>Seeing what's real.</span></a>
+      </div>
+    </div>
+    <div class="nav__group">
+      <button class="nav__link nav__link--trigger nav__link--active" aria-haspopup="true" aria-expanded="false">Who it's for <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav__menu" role="menu">
+        <a role="menuitem" href="professional-services.html"><b>Professional Services</b><span>Advisory &amp; consulting firms</span></a>
+        <a role="menuitem" href="product-commercial.html"><b>Product &amp; Commercial Teams</b><span>Sales &amp; customer success</span></a>
+        <a role="menuitem" href="enablement-ld.html"><b>Enablement &amp; L&amp;D</b><span>Capability that sticks</span></a>
+      </div>
+    </div>
+    <a class="nav__link" href="index.html#clients">Clients</a>
+    <a class="nav__link" href="about.html">About</a>
+    <a class="nav__link" href="blog.html">Blog</a>
+    <a class="nav__link" href="contact.html">Contact</a>
+    <div class="nav__cta"><a class="veri-btn veri-btn--primary veri-btn--sm" href="contact.html">Book an intro call</a></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="ahero">
+  <div class="ahero__grid">
+    <div>
+      <span class="eyebrow">For enablement &amp; L&amp;D leaders</span>
+      <h1>Development that finally sticks — and that you can measure.</h1>
+      <p class="sub">VeriGroup helps enablement and L&amp;D leaders build real commercial capability in a practical, high-impact way, with the evidence to prove it worked.</p>
+      <div class="ahero__cta"><a class="veri-btn veri-btn--gradient veri-btn--lg" href="contact.html">Book an intro call <span class="veri-btn__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a></div>
+    </div>
+    <div class="lens-motif" aria-hidden="true">
+        <span class="lens-glow"></span>
+        <span class="lens-ring" style="inset:2%;"></span>
+        <span class="lens-ring" style="inset:15%;border-style:dashed;border-color:color-mix(in srgb,var(--veri-blue) 32%,transparent);"></span>
+        <span class="lens-ring" style="inset:30%;"></span>
+        <span class="lens-cross" style="left:50%;top:-2%;width:2px;height:10%;transform:translateX(-50%);"></span>
+        <span class="lens-cross" style="left:50%;bottom:-2%;width:2px;height:10%;transform:translateX(-50%);"></span>
+        <span class="lens-cross" style="top:50%;left:-2%;height:2px;width:10%;transform:translateY(-50%);"></span>
+        <span class="lens-cross" style="top:50%;right:-2%;height:2px;width:10%;transform:translateY(-50%);"></span>
+        <span class="verimark lens-tick" data-product="group" data-size="120"></span>
+      </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section class="problems section">
+  <div class="wrap">
+    <span class="eyebrow">The problems you'll recognise</span>
+    <h2 class="h2">Sound familiar?</h2>
+    <div class="problems__grid">
+      <div class="problem"><span class="problem__ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg></span><p>Classroom and e-learning don't transfer to the real, high-stakes conversations that matter.</p></div>
+      <div class="problem"><span class="problem__ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg></span><p>You're asked to show measurable impact on capability and performance, not just completion rates.</p></div>
+      <div class="problem"><span class="problem__ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg></span><p>Senior people won't engage with generic, junior-feeling training.</p></div>
+      <div class="problem"><span class="problem__ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg></span><p>Programmes are hard to scale without diluting quality.</p></div>
+      <div class="problem"><span class="problem__ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg></span><p>You need something that fits around people's day rather than pulling them off the job.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE HELP -->
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">How we help</span>
+    <h2 class="h2">See what's real. Then make it real.</h2>
+    <p class="lead">Our two products work as one loop — VeriLens diagnoses the truth, VeriPlay builds the capability — so development is grounded in evidence and practised for the conversations that actually decide outcomes.</p>
+    <div class="hh__loop">
+      <div class="hh__step hh__step--lens" data-brand="lens">
+        <span class="hh__role">01 · Diagnose the truth</span>
+        <div class="hh__name"><span class="verimark" data-product="lens" data-size="34"></span><h3>VeriLens</h3></div>
+        <p>VeriLens gives you an evidence-led baseline of where capability and perception really sit.</p>
+        <a class="hh__link" href="verilens.html">Discover VeriLens <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="hh__conn" aria-hidden="true"><div class="hh__conn-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div></div>
+      <div class="hh__step hh__step--play" data-brand="play">
+        <span class="hh__role">02 · Build the capability</span>
+        <div class="hh__name"><span class="verimark" data-product="play" data-size="34"></span><h3>VeriPlay</h3></div>
+        <p>VeriPlay delivers immersive, personalised 1:1 practice with senior role-players, with structured feedback and capability scoring after every session — so development is realistic, credible to senior audiences, and tracked from baseline to measurable uplift.</p>
+        <a class="hh__link" href="veriplay.html">Discover VeriPlay <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LASTING OUTPUTS -->
+<section class="outputs section">
+  <div class="wrap">
+    <span class="eyebrow">Lasting outputs</span>
+    <h2 class="h2">What you're left with.</h2>
+    <div class="outputs__grid">
+      <div class="output-card">
+        <div class="output-card__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></div>
+        <h3>A detailed personal development plan</h3>
+        <p>Every participant finishes with a clear, personalised roadmap — a lasting benefit for the individual, and a foundation L&amp;D can build follow-on programmes around.</p>
+      </div>
+      <div class="output-card">
+        <div class="output-card__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+        <h3>An independent training needs analysis</h3>
+        <p>An evidence-based view of where development is really needed — complementing what you and line managers already see, not competing with it.</p>
+      </div>
+      <div class="output-card">
+        <div class="output-card__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 10h6"/></svg></div>
+        <h3>Feedback that lands</h3>
+        <p>Grounded in real CXO responses and delivered independently, the feedback is hard to dismiss — making even the difficult development conversations easier for managers and L&amp;D to have.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT CHANGES -->
+<section class="changes section">
+  <div class="wrap">
+    <span class="eyebrow">What changes</span>
+    <h2 class="h2">The difference it makes.</h2>
+    <div class="changes__grid">
+      <div class="changes__row"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Capability that shows up in real conversations</span></div>
+      <div class="changes__row"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Measurable uplift you can report to the business</span></div>
+      <div class="changes__row"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>High engagement from senior participants</span></div>
+      <div class="changes__row"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>A programme that scales around the working day</span></div>
+      <div class="changes__row"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>A development plan each individual keeps building on</span></div>
+    </div>
+    <div class="changes__note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg> [Add client result once confirmed]</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta__inner">
+    <h2>Ready to make performance real?</h2>
+    <div class="cta__btns">
+      <a class="veri-btn veri-btn--on-dark veri-btn--lg" href="contact.html">Book an intro call</a>
+      <a class="veri-btn veri-btn--ghost-light veri-btn--lg" href="index.html#solutions">Explore our solutions</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <img src="assets/logos/VeriGroup-lockup-light.svg" alt="VeriGroup">
+      <div class="footer__tag">Making performance real — through realistic role play and evidence-led diagnostics.</div>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Solutions</div>
+      <a href="veriplay.html">VeriPlay</a>
+      <a href="verilens.html">VeriLens</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Company</div>
+      <a href="about.html">About us</a>
+      <a href="veriplayers.html">VeriPlayers</a>
+      <a href="blog.html">Blogs &amp; News</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Legal</div>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="cookies.html">Cookie Policy</a>
+    </div>
+  </div>
+  <div class="footer__rule">
+    <span class="veri-id"><span class="verimark" data-product="light" data-size="18"></span> © VeriGroup 2026</span>
+    <span><a href="mailto:info@veri-group.com">info@veri-group.com</a> · <a href="tel:+443334440418">+44 333 444 0418</a> · Based in the UK, working globally.</span>
+  </div>
+  <p class="footer__legal">VeriGroup Limited — registered in England &amp; Wales, company no. 16591531. Registered office: 167–169 Great Portland Street, London, W1W 5PF.</p>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

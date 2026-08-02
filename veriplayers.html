@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Become a VeriPlayer | VeriGroup</title>
+<meta name="description" content="VeriPlayers are senior professionals who bring realism, depth and challenge to our development programmes. Use your experience to develop others in the conversations that matter.">
+<link rel="icon" href="assets/logos/VeriGroup-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.phero{position:relative;overflow:hidden;background:var(--surface-card);}
+.phero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 88% -10%,color-mix(in srgb,var(--color-brand) 12%,transparent),transparent 55%);pointer-events:none;}
+.phero__grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:var(--space-12);align-items:center;max-width:var(--container-max);margin:0 auto;padding:var(--space-16) var(--space-10) var(--space-12);}
+.phero__lockup{height:46px;display:block;margin-bottom:var(--space-6);}
+.phero__tag{font-size:var(--fs-h-sm);line-height:var(--lh-h-sm);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:0 0 var(--space-5);}
+.phero h1{font-size:var(--fs-h-xl);line-height:var(--lh-h-xl);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:0 0 var(--space-5);max-width:13ch;}
+.phero p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--text-secondary);max-width:34em;font-weight:var(--fw-medium);}
+.phero__cta{display:flex;gap:var(--space-3);margin-top:var(--space-8);flex-wrap:wrap;}
+.phero__media{position:relative;border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-xl);aspect-ratio:4/3.4;}
+.phero__media img{width:100%;height:100%;object-fit:cover;object-position:center;}
+.phero__badge{position:absolute;left:-18px;bottom:30px;background:var(--surface-card);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);padding:14px 18px;display:flex;align-items:center;gap:12px;}
+.phero__badge b{display:block;font-size:var(--fs-body-md);}
+.phero__badge span{font-size:var(--fs-body-sm);color:var(--text-secondary);}
+.phero__badge .verimark{flex:none;}
+
+/* merged: what a VeriPlayer does + in a session */
+.role{background:var(--surface-page);}
+.role__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:start;}
+.role h2{font-size:var(--fs-h-md);line-height:var(--lh-h-md);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:var(--space-3) 0 var(--space-5);}
+.role p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--text-secondary);margin:0 0 var(--space-6);max-width:34em;}
+.ylist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-3);}
+.ylist li{display:flex;gap:var(--space-3);align-items:flex-start;font-size:var(--fs-body-md);line-height:var(--lh-body-md);}
+.ylist svg{flex:none;color:var(--color-brand);margin-top:1px;}
+
+/* how it works steps */
+.how__grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-4);margin-top:var(--space-12);counter-reset:hw;}
+.how__step{position:relative;padding-top:var(--space-14,56px);}
+.how__step::before{counter-increment:hw;content:counter(hw);position:absolute;top:0;left:0;width:36px;height:36px;border-radius:50%;background:var(--color-brand);color:#fff;font-weight:var(--fw-bold);display:flex;align-items:center;justify-content:center;}
+.how__step::after{content:"";position:absolute;top:18px;left:36px;right:0;height:2px;background:var(--border-subtle);}
+.how__step:last-child::after{display:none;}
+.how__step h4{font-size:var(--fs-body-lg);font-weight:var(--fw-bold);margin:0 0 var(--space-2);}
+.how__step p{font-size:var(--fs-body-sm);line-height:var(--lh-body-sm);color:var(--text-secondary);margin:0;}
+
+/* who we're looking for */
+.look{background:var(--surface-page);}
+.look__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);margin-top:var(--space-10);}
+.look__card{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);padding:var(--space-6);display:flex;gap:var(--space-4);align-items:flex-start;}
+.look__card svg{flex:none;color:var(--color-brand);margin-top:2px;}
+.look__card p{font-size:var(--fs-body-md);line-height:var(--lh-body-md);margin:0;}
+
+/* why benefits */
+.why__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);margin-top:var(--space-10);}
+.why__card{padding:var(--space-8);border-radius:var(--radius-xl);background:var(--surface-card);border:1px solid var(--border-subtle);}
+.why__ic{width:46px;height:46px;border-radius:var(--radius-md);background:color-mix(in srgb,var(--color-brand) 12%,transparent);color:var(--text-brand);display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-4);}
+.why__card h3{font-size:var(--fs-h-xs);font-weight:var(--fw-bold);margin:0 0 var(--space-2);}
+.why__card p{font-size:var(--fs-body-md);line-height:var(--lh-body-md);color:var(--text-secondary);margin:0;}
+
+/* quotes */
+.qstrip__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);margin-top:var(--space-10);}
+.qstrip .veri-card__body{padding:var(--space-8);}
+.qstrip__mark{color:var(--color-brand);opacity:.45;margin-bottom:var(--space-3);}
+.qstrip p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);font-weight:var(--fw-semibold);margin:0;}
+
+.cta{background:var(--gradient-cool);}
+.cta__inner{max-width:var(--container-max);margin:0 auto;padding:var(--space-16) var(--space-10);text-align:center;color:#fff;}
+.cta__inner h2{font-size:var(--fs-h-lg);line-height:var(--lh-h-lg);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:0 0 var(--space-4);}
+.cta__inner .cta__sub{font-size:var(--fs-body-lg);color:rgba(255,255,255,.86);margin:0 auto var(--space-6);max-width:44ch;}
+.cta__btns{display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap;}
+
+@media (max-width:900px){
+  .phero__grid{grid-template-columns:1fr;padding:var(--space-10) var(--space-6) var(--space-8);gap:var(--space-10);}
+  .role__grid{grid-template-columns:1fr;gap:var(--space-8);}
+  .how__grid{grid-template-columns:1fr;gap:var(--space-6);}
+  .how__step{padding-top:0;padding-left:var(--space-12);}
+  .how__step::after{display:none;}
+  .look__grid,.why__grid,.qstrip__grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body data-brand="group">
+
+<!-- NAV -->
+<nav class="nav" data-screen-label="VeriPlayers">
+  <a class="nav__logo" href="index.html" aria-label="VeriGroup home"><img src="assets/logos/VeriGroup-lockup.svg?v=3" alt="VeriGroup"></a>
+  <button class="nav__toggle" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+  <div class="nav__links">
+    <div class="nav__group">
+      <button class="nav__link nav__link--trigger" aria-haspopup="true" aria-expanded="false">Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav__menu" role="menu">
+        <a role="menuitem" href="veriplay.html"><b>VeriPlay</b><span>Role play. Made real.</span></a>
+        <a role="menuitem" href="verilens.html"><b>VeriLens</b><span>Seeing what's real.</span></a>
+      </div>
+    </div>
+    <div class="nav__group">
+      <button class="nav__link nav__link--trigger" aria-haspopup="true" aria-expanded="false">Who it's for <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav__menu" role="menu">
+        <a role="menuitem" href="professional-services.html"><b>Professional Services</b><span>Advisory &amp; consulting firms</span></a>
+        <a role="menuitem" href="product-commercial.html"><b>Product &amp; Commercial Teams</b><span>Sales &amp; customer success</span></a>
+        <a role="menuitem" href="enablement-ld.html"><b>Enablement &amp; L&amp;D</b><span>Capability that sticks</span></a>
+      </div>
+    </div>
+    <a class="nav__link" href="index.html#clients">Clients</a>
+    <a class="nav__link" href="about.html">About</a>
+    <a class="nav__link" href="blog.html">Blog</a>
+    <a class="nav__link" href="contact.html">Contact</a>
+    <div class="nav__cta"><a class="veri-btn veri-btn--primary veri-btn--sm" href="contact.html">Book an intro call</a></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="phero">
+  <div class="phero__grid">
+    <div>
+      <span class="eyebrow">Join the community</span>
+      <h1>Become a <span class="grad-text">VeriPlayer.</span></h1>
+      <p class="phero__tag" style="color:var(--text-brand);">Use your experience to develop others — and make it real.</p>
+      <p>VeriPlayers are senior professionals who bring realism, depth and challenge to our immersive development programmes. Not actors — experienced executives who know how real conversations happen. Use your experience to help others grow — and make it real.</p>
+      <div class="phero__cta">
+        <a class="veri-btn veri-btn--gradient veri-btn--lg" href="contact.html">Register your interest <span class="veri-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+        <a class="veri-btn veri-btn--outline veri-btn--lg" href="contact.html">Book an intro call</a>
+      </div>
+    </div>
+    <div>
+      <div class="phero__media">
+        <img src="assets/photos/veriplayers-hero-treated.jpg" alt="A VeriPlayer at his laptop, mid role-play session">
+        <div class="phero__badge">
+          <span class="verimark" data-product="group" data-size="30"></span>
+          <div><b>Flexible</b><span>Around your schedule</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT A VERIPLAYER DOES + IN A SESSION -->
+<section class="role section">
+  <div class="wrap">
+    <div class="role__grid">
+      <div>
+        <span class="eyebrow">What a VeriPlayer does</span>
+        <h2>Bring authenticity, curiosity and challenge to every conversation.</h2>
+        <p>You'll take part in live, one-to-one role plays that simulate high-stakes business conversations — customer meetings, investor pitches, stakeholder discussions or board-level presentations — helping participants think, react and perform as they would in the real world.</p>
+      </div>
+      <div>
+        <span class="eyebrow">In a session</span>
+        <h2>Step into character. Make the scenario real.</h2>
+        <p>Each engagement is a short series of live video calls — usually 30–60 minutes each — where you play a clearly defined role and stay true to the scenario.</p>
+        <ul class="ylist">
+          <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Step into a defined character — founder, investor, customer or senior stakeholder.</li>
+          <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Join a short series of live video calls, usually 30–60 minutes each.</li>
+          <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Play out realistic conversations, staying true to the brief.</li>
+          <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Give quick, structured feedback after each call via an easy online form.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:var(--surface-page);">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2 class="h2">Simple, flexible, fully supported.</h2>
+    <p class="lead">We make the process easy and build it around your schedule — from onboarding to scheduling to debrief.</p>
+    <div class="how__grid">
+      <div class="how__step"><h4>Briefing pack</h4><p>A detailed overview of your character, the business and the situation.</p></div>
+      <div class="how__step"><h4>Alias email</h4><p>A dedicated role-based inbox so you can exchange messages naturally, in character.</p></div>
+      <div class="how__step"><h4>Scheduling</h4><p>Share your availability — we handle every booking, invite and reminder.</p></div>
+      <div class="how__step"><h4>Live sessions</h4><p>Join the call, step into character and bring the scenario to life.</p></div>
+      <div class="how__step"><h4>Feedback</h4><p>Complete a short web form to share your insight on performance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE'RE LOOKING FOR -->
+<section class="look section">
+  <div class="wrap">
+    <span class="eyebrow">Who we're looking for</span>
+    <h2 class="h2">Trusted professionals who want to develop others.</h2>
+    <div class="look__grid">
+      <div class="look__card"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1-6.3-4.6-6.3 4.6L8 13.9 2 9.4h7.6z"/></svg><p>Senior leaders or specialists with strong experience in a role or sector — sales, finance, HR, marketing, operations or investment.</p></div>
+      <div class="look__card"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 0 1-5.8-1.6"/></svg><p>Confident communicators, able to read a situation and respond naturally.</p></div>
+      <div class="look__card"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><p>Empathetic but challenging — comfortable giving honest, constructive feedback.</p></div>
+      <div class="look__card"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg><p>Professional, reliable, and able to commit to short sessions as agreed.</p></div>
+      <div class="look__card"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><p>Curious and people-oriented, with a genuine interest in developing others.</p></div>
+      <div class="look__card"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><p>Whether semi-retired, between roles, consulting or working flexibly — VeriPlaying fits neatly around you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">Why become a VeriPlayer</span>
+    <h2 class="h2">Stay sharp. Make an impact. Be part of it.</h2>
+    <div class="why__grid">
+      <div class="why__card"><div class="why__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div><h3>Make an impact</h3><p>Help people improve real-world skills that genuinely matter in their careers.</p></div>
+      <div class="why__card"><div class="why__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.66 18H14.34"/><path d="M12 2a7 7 0 0 0-4 12.73V17h8v-2.27A7 7 0 0 0 12 2z"/></svg></div><h3>Stay sharp</h3><p>Engage in thought-provoking business conversations across industries.</p></div>
+      <div class="why__card"><div class="why__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Flexible commitment</h3><p>Choose when you're available — we schedule everything around you.</p></div>
+      <div class="why__card"><div class="why__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Be part of it</h3><p>Join a community of professionals who believe in authentic, practical development.</p></div>
+      <div class="why__card"><div class="why__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></div><h3>It's rewarding</h3><p>"Like mentoring, but more dynamic — every session is different."</p></div>
+      <div class="why__card"><div class="why__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><h3>Your time is valued</h3><p>Sessions are paid — a recognition of the experience you bring and the time you give.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="section" style="background:var(--surface-page);">
+  <div class="wrap qstrip">
+    <span class="eyebrow">What our players say</span>
+    <h2 class="h2">In their words.</h2>
+    <div class="qstrip__grid">
+      <div class="veri-card veri-card--elevated"><div class="veri-card__body">
+        <div class="qstrip__mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M7 7h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2H7zm8 0h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2h-2z"/></svg></div>
+        <p>It's like mentoring, but more dynamic — every session is different.</p>
+      </div></div>
+      <div class="veri-card veri-card--elevated"><div class="veri-card__body">
+        <div class="qstrip__mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M7 7h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2H7zm8 0h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2h-2z"/></svg></div>
+        <p>I love seeing people grow in confidence from one week to the next.</p>
+      </div></div>
+      <div class="veri-card veri-card--elevated"><div class="veri-card__body">
+        <div class="qstrip__mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M7 7h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2H7zm8 0h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2h-2z"/></svg></div>
+        <p>The team make it easy. I just show up, play my part, and enjoy it.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta__inner">
+    <h2>VeriPlayers make development real.</h2>
+    <p class="cta__sub">Bring your experience, be yourself — and help others perform at their best.</p>
+    <div class="cta__btns">
+      <a class="veri-btn veri-btn--on-dark veri-btn--lg" href="contact.html">Register your interest</a>
+      <a class="veri-btn veri-btn--ghost-light veri-btn--lg" href="contact.html">Book an intro call</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <img src="assets/logos/VeriGroup-lockup-light.svg" alt="VeriGroup">
+      <div class="footer__tag">Making performance real — through realistic role play and evidence-led diagnostics.</div>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Solutions</div>
+      <a href="veriplay.html">VeriPlay</a>
+      <a href="verilens.html">VeriLens</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Company</div>
+      <a href="about.html">About us</a>
+      <a href="veriplayers.html">VeriPlayers</a>
+      <a href="blog.html">Blogs &amp; News</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Legal</div>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="cookies.html">Cookie Policy</a>
+    </div>
+  </div>
+  <div class="footer__rule">
+    <span class="veri-id"><span class="verimark" data-product="light" data-size="18"></span> © VeriGroup 2026</span>
+    <span><a href="mailto:info@veri-group.com">info@veri-group.com</a> · <a href="tel:+443334440418">+44 333 444 0418</a> · Based in the UK, working globally.</span>
+  </div>
+  <p class="footer__legal">VeriGroup Limited — registered in England &amp; Wales, company no. 16591531. Registered office: 167–169 Great Portland Street, London, W1W 5PF.</p>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

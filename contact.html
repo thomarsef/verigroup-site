@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Let's make performance real. | VeriGroup</title>
+<meta name="description" content="Explore a Veri product, discuss your team's development goals, or just learn more. We'll connect you directly with one of our founders or senior consultants — no sales scripts.">
+<link rel="icon" href="assets/logos/VeriGroup-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.chero{position:relative;overflow:hidden;background:var(--surface-card);}
+.chero::before{content:"";position:absolute;inset:0;background:radial-gradient(110% 120% at 80% -20%,color-mix(in srgb,var(--color-brand) 10%,transparent),transparent 55%);pointer-events:none;}
+.chero__inner{position:relative;max-width:var(--container-max);margin:0 auto;padding:var(--space-16) var(--space-10) var(--space-10);}
+.chero h1{font-size:var(--fs-h-xl);line-height:var(--lh-h-xl);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);margin:var(--space-4) 0 var(--space-5);max-width:18ch;}
+.chero p{font-size:var(--fs-body-lg);line-height:var(--lh-body-lg);color:var(--text-secondary);max-width:54ch;font-weight:var(--fw-medium);}
+
+.cmain{max-width:var(--container-max);margin:0 auto;padding:0 var(--space-10) var(--space-24);display:grid;grid-template-columns:1.15fr .85fr;gap:var(--space-12);align-items:start;}
+
+/* form card */
+.fcard{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-2xl);box-shadow:var(--shadow-lg);padding:var(--space-10);}
+.fcard h2{font-size:var(--fs-h-xs);font-weight:var(--fw-bold);margin:0 0 var(--space-2);}
+.fcard__note{font-size:var(--fs-body-md);color:var(--text-secondary);margin:0 0 var(--space-8);line-height:var(--lh-body-md);}
+.field{display:flex;flex-direction:column;gap:var(--space-2);margin-bottom:var(--space-5);}
+.field label{font-size:var(--fs-body-sm);font-weight:var(--fw-bold);}
+.field label .req{color:var(--text-brand);}
+.field input,.field textarea{font-family:var(--font-sans);font-size:var(--fs-body-md);font-weight:var(--fw-medium);color:var(--text-primary);background:var(--surface-page);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:13px 15px;transition:border-color var(--dur-fast) var(--ease-standard),box-shadow var(--dur-fast) var(--ease-standard),background var(--dur-fast) var(--ease-standard);}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-tertiary);font-weight:var(--fw-medium);}
+.field input:focus,.field textarea:focus{outline:none;background:var(--surface-card);border-color:var(--border-focus);box-shadow:var(--focus-ring);}
+.field textarea{resize:vertical;min-height:130px;}
+.field--row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);}
+.fcard__submit{margin-top:var(--space-2);}
+.fcard__ok{display:none;flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:var(--space-6);background:color-mix(in srgb,var(--success) 12%,transparent);border:1px solid color-mix(in srgb,var(--success) 40%,transparent);border-radius:var(--radius-lg);}
+.fcard__ok.is-on{display:flex;}
+.fcard__ok b{font-size:var(--fs-body-lg);display:flex;align-items:center;gap:10px;color:var(--lens-green-deep);}
+.fcard__ok span{font-size:var(--fs-body-md);color:var(--text-secondary);line-height:var(--lh-body-md);}
+.fcard__err{display:none;margin:var(--space-4) 0 0;font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);color:var(--danger);}
+.fcard__err.is-on{display:block;}
+
+/* aside */
+.aside{display:flex;flex-direction:column;gap:var(--space-6);}
+.acard{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);padding:var(--space-8);}
+.acard h3{font-size:var(--fs-body-sm);font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--text-tertiary);margin:0 0 var(--space-5);}
+.acard__row{display:flex;gap:var(--space-4);align-items:center;text-decoration:none;color:inherit;padding:var(--space-3) 0;}
+.acard__row + .acard__row{border-top:1px solid var(--border-subtle);}
+.acard__ic{flex:none;width:42px;height:42px;border-radius:var(--radius-md);background:color-mix(in srgb,var(--color-brand) 12%,transparent);color:var(--text-brand);display:flex;align-items:center;justify-content:center;}
+.acard__row b{display:block;font-size:var(--fs-body-md);font-weight:var(--fw-bold);}
+.acard__row span{font-size:var(--fs-body-sm);color:var(--text-secondary);}
+a.acard__row:hover b{color:var(--text-brand);}
+.acard--dark{background:var(--ink-900);color:#fff;border-color:transparent;}
+.acard--dark h3{color:var(--grey-400);}
+.acard--dark .acard__row + .acard__row{border-top-color:rgba(255,255,255,.1);}
+.acard--dark .acard__ic{background:rgba(255,255,255,.1);color:var(--color-brand-accent);}
+.acard--dark span{color:var(--grey-300);}
+.acard--dark a.acard__row:hover b{color:var(--color-brand-accent);}
+
+@media (max-width:900px){
+  .chero__inner{padding:var(--space-10) var(--space-6) var(--space-6);}
+  .cmain{grid-template-columns:1fr;padding:0 var(--space-6) var(--space-16);gap:var(--space-8);}
+  .fcard{padding:var(--space-8) var(--space-6);}
+  .field--row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body data-brand="group">
+
+<!-- NAV -->
+<nav class="nav" data-screen-label="Contact">
+  <a class="nav__logo" href="index.html" aria-label="VeriGroup home"><img src="assets/logos/VeriGroup-lockup.svg?v=3" alt="VeriGroup"></a>
+  <button class="nav__toggle" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+  <div class="nav__links">
+    <div class="nav__group">
+      <button class="nav__link nav__link--trigger" aria-haspopup="true" aria-expanded="false">Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav__menu" role="menu">
+        <a role="menuitem" href="veriplay.html"><b>VeriPlay</b><span>Role play. Made real.</span></a>
+        <a role="menuitem" href="verilens.html"><b>VeriLens</b><span>Seeing what's real.</span></a>
+      </div>
+    </div>
+    <div class="nav__group">
+      <button class="nav__link nav__link--trigger" aria-haspopup="true" aria-expanded="false">Who it's for <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav__menu" role="menu">
+        <a role="menuitem" href="professional-services.html"><b>Professional Services</b><span>Advisory &amp; consulting firms</span></a>
+        <a role="menuitem" href="product-commercial.html"><b>Product &amp; Commercial Teams</b><span>Sales &amp; customer success</span></a>
+        <a role="menuitem" href="enablement-ld.html"><b>Enablement &amp; L&amp;D</b><span>Capability that sticks</span></a>
+      </div>
+    </div>
+    <a class="nav__link" href="index.html#clients">Clients</a>
+    <a class="nav__link" href="about.html">About</a>
+    <a class="nav__link" href="blog.html">Blog</a>
+    <a class="nav__link nav__link--active" href="contact.html">Contact</a>
+    <div class="nav__cta"><a class="veri-btn veri-btn--primary veri-btn--sm" href="contact.html">Book an intro call</a></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="chero">
+  <div class="chero__inner">
+    <span class="eyebrow">Contact</span>
+    <h1>Get in touch. Let's make <span class="grad-text">performance real.</span></h1>
+    <p>Whether you'd like to explore a specific Veri product, discuss your team's development goals, or simply learn more about our approach — we'd love to hear from you. We'll connect you directly with one of our founders or senior consultants. No sales scripts, just an open conversation about what's possible.</p>
+  </div>
+</section>
+
+<!-- MAIN -->
+<section class="cmain">
+  <!-- FORM -->
+  <div class="fcard">
+    <h2>Send us a message</h2>
+    <p class="fcard__note">Tell us a little about what you're looking to achieve — we'll come back personally to arrange a short call.</p>
+    <!-- =====================================================================
+         CONTACT FORM — connected to Web3Forms (https://web3forms.com)
+         SET-UP (one-time, ~5 minutes — see the Setup Guide):
+           1. Create a free Web3Forms account using  info@veri-group.com
+           2. Copy your Access Key.
+           3. Paste it below, replacing  YOUR_WEB3FORMS_ACCESS_KEY .
+         Submissions are emailed to the address on your Web3Forms account.
+         The auto-reply to the sender is switched on in the Web3Forms
+         dashboard (Autoresponder — a Pro feature). No code change needed.
+         ===================================================================== -->
+    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <!-- Web3Forms settings -->
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New enquiry from the VeriGroup website">
+      <input type="hidden" name="from_name" value="VeriGroup website">
+      <!-- Spam honeypot — leave empty; hidden from real people -->
+      <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field--row">
+        <div class="field">
+          <label for="name">Name <span class="req">*</span></label>
+          <input id="name" name="name" type="text" placeholder="Your full name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input id="email" name="email" type="email" placeholder="you@company.com" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="company">Company</label>
+        <input id="company" name="company" type="text" placeholder="Where you work">
+      </div>
+      <div class="field">
+        <label for="message">Message <span class="req">*</span></label>
+        <textarea id="message" name="message" placeholder="What are you looking to achieve?" required></textarea>
+      </div>
+      <button class="veri-btn veri-btn--gradient veri-btn--lg fcard__submit" type="submit">Start the conversation <span class="veri-btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></button>
+      <p class="fcard__err" id="formErr" role="alert" aria-live="assertive"></p>
+    </form>
+    <div class="fcard__ok" id="formOk" role="status" aria-live="polite">
+      <b><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Thank you — message received.</b>
+      <span>One of our founders or senior consultants will come back to you personally to arrange a short call. We'll also send a short confirmation to your inbox.</span>
+    </div>
+  </div>
+
+  <!-- ASIDE -->
+  <aside class="aside">
+    <div class="acard">
+      <h3>Prefer to reach out directly?</h3>
+      <a class="acard__row" href="mailto:info@veri-group.com">
+        <span class="acard__ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></span>
+        <div><b>info@veri-group.com</b><span>We reply within one working day</span></div>
+      </a>
+      <a class="acard__row" href="tel:+443334440418">
+        <span class="acard__ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <div><b>+44 333 444 0418</b><span>Mon–Fri, 9am–5pm UK</span></div>
+      </a>
+    </div>
+
+    <div class="acard">
+      <h3>Connect with our founders</h3>
+      <a class="acard__row" href="contact.html">
+        <span class="acard__ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21H17.6v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9z"/></svg></span>
+        <div><b>Tom Fitzgerald</b></div>
+      </a>
+      <a class="acard__row" href="contact.html">
+        <span class="acard__ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21H17.6v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9z"/></svg></span>
+        <div><b>Andrew Jackson-Proes</b></div>
+      </a>
+    </div>
+
+    <div class="acard acard--dark">
+      <h3>Where we are</h3>
+      <div class="acard__row">
+        <span class="acard__ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div><b>Registered office</b><span>VeriGroup Limited, 167–169 Great Portland Street, London, England, W1W 5PF</span></div>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <img src="assets/logos/VeriGroup-lockup-light.svg" alt="VeriGroup">
+      <div class="footer__tag">Making performance real — through realistic role play and evidence-led diagnostics.</div>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Solutions</div>
+      <a href="veriplay.html">VeriPlay</a>
+      <a href="verilens.html">VeriLens</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Company</div>
+      <a href="about.html">About us</a>
+      <a href="veriplayers.html">VeriPlayers</a>
+      <a href="blog.html">Blogs &amp; News</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__h">Legal</div>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="cookies.html">Cookie Policy</a>
+    </div>
+  </div>
+  <div class="footer__rule">
+    <span class="veri-id"><span class="verimark" data-product="light" data-size="18"></span> © VeriGroup 2026</span>
+    <span><a href="mailto:info@veri-group.com">info@veri-group.com</a> · <a href="tel:+443334440418">+44 333 444 0418</a> · Based in the UK, working globally.</span>
+  </div>
+  <p class="footer__legal">VeriGroup Limited — registered in England &amp; Wales, company no. 16591531. Registered office: 167–169 Great Portland Street, London, W1W 5PF.</p>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var form = document.getElementById('contactForm');
+  var ok   = document.getElementById('formOk');
+  var err  = document.getElementById('formErr');
+  if(!form) return;
+  var btn  = form.querySelector('[type="submit"]');
+  var btnHTML = btn ? btn.innerHTML : '';
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(err) err.classList.remove('is-on');
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+
+    if(btn){ btn.disabled = true; btn.style.opacity = '.6'; btn.innerHTML = 'Sending…'; }
+
+    var payload = Object.fromEntries(new FormData(form).entries());
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r){ return r.json().then(function(d){ return { okHttp: r.ok, data: d }; }); })
+    .then(function(res){
+      if(res.okHttp && res.data && res.data.success){
+        form.style.display = 'none';
+        ok.classList.add('is-on');
+      } else {
+        throw new Error((res.data && res.data.message) || 'Submission failed');
+      }
+    })
+    .catch(function(){
+      if(btn){ btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = btnHTML; }
+      if(err){
+        err.textContent = 'Sorry — something went wrong sending your message. Please try again, or email us directly at info@veri-group.com.';
+        err.classList.add('is-on');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

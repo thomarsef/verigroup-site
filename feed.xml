@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>VeriGroup — Blogs &amp; News</title>
+  <link>https://veri-group.com/blog.html</link>
+  <atom:link href="https://veri-group.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Perspectives from VeriGroup on commercial performance — honest diagnostics, realistic role play, and the conversations that win, keep and grow business.</description>
+  <language>en-gb</language>
+  <lastBuildDate>Fri, 24 Jul 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Data to Dialogue: Using Insight to Drive Sales</title>
+    <link>https://veri-group.com/blog/data-to-dialogue-using-insight-to-drive-sales.html</link>
+    <guid isPermaLink="true">https://veri-group.com/blog/data-to-dialogue-using-insight-to-drive-sales.html</guid>
+    <pubDate>Fri, 24 Jul 2026 09:00:00 +0000</pubDate>
+    <author>info@veri-group.com (Andrew Jackson-Proes)</author>
+    <category>Insight &amp; Diagnostics</category>
+    <description>Most leadership teams don&#x27;t have a data problem — they have a translation problem. Revenue isn&#x27;t created in dashboards; it&#x27;s created in live conversations with buyers. Here&#x27;s how insight actually becomes behaviour.</description>
+  </item>
+  <item>
+    <title>Five Signals Your GTM Strategy Needs a Reset</title>
+    <link>https://veri-group.com/blog/five-signals-your-gtm-strategy-needs-a-reset.html</link>
+    <guid isPermaLink="true">https://veri-group.com/blog/five-signals-your-gtm-strategy-needs-a-reset.html</guid>
+    <pubDate>Thu, 16 Jul 2026 09:00:00 +0000</pubDate>
+    <author>info@veri-group.com (Andrew Jackson-Proes)</author>
+    <category>GTM Strategy</category>
+    <description>Go-to-market strategies rarely fail dramatically — they fade. Here are the five warning signs we see most often in leadership teams, and what a well-run reset actually involves.</description>
+  </item>
+  <item>
+    <title>Why Realism Beats Role Play in Sales Development</title>
+    <link>https://veri-group.com/blog/why-realism-beats-role-play-in-sales-development.html</link>
+    <guid isPermaLink="true">https://veri-group.com/blog/why-realism-beats-role-play-in-sales-development.html</guid>
+    <pubDate>Thu, 09 Jul 2026 09:00:00 +0000</pubDate>
+    <author>info@veri-group.com (Tom Fitzgerald)</author>
+    <category>Role Play &amp; Capability</category>
+    <description>Most sales training doesn&#x27;t suffer from a lack of frameworks — it suffers from a lack of transfer. Actors can&#x27;t behave like real executives, and staged exercises don&#x27;t match the world people actually sell in. Realism is what makes practice stick.</description>
+  </item>
+</channel>
+</rss>
