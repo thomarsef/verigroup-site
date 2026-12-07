@@ -1,6 +1,8 @@
 /* VeriGroup site — shared runtime (no framework, no build).
    1) Renders the Veri tick mark into any <span class="verimark" data-product data-size>.
-   2) Toggles the mobile nav menu. */
+   2) Toggles the mobile nav menu.
+   3) Loads Cloudflare Web Analytics (cookieless visitor statistics) on every page,
+      unless the visitor has switched it off on the Cookie Policy page. */
 (function () {
   var TRIADS = {
     group: ['#20D0BF', '#4444FC', '#3434D1'],
@@ -66,4 +68,69 @@
   }
   if (document.readyState !== 'loading') init();
   else document.addEventListener('DOMContentLoaded', init);
+})();
+
+/* ---- Visitor statistics (Cloudflare Web Analytics) ---------------------------------
+   No cookies are set. The only thing stored in the browser is the visitor's own
+   opt-out choice (localStorage key below), and only if they switch statistics off.
+   To change the Cloudflare site token, edit CF_TOKEN. To remove analytics from the
+   whole site, delete this block. */
+(function () {
+  var CF_TOKEN = '7b6207b36907494db0e275ffbd8226b1';
+  var OPT_OUT_KEY = 'vg-analytics-optout';
+
+  function isOptedOut() {
+    try { return window.localStorage.getItem(OPT_OUT_KEY) === '1'; }
+    catch (e) { return false; }
+  }
+  // Returns true if the choice was saved, false if the browser blocked storage.
+  function setOptedOut(off) {
+    try {
+      if (off) window.localStorage.setItem(OPT_OUT_KEY, '1');
+      else window.localStorage.removeItem(OPT_OUT_KEY);
+      return true;
+    } catch (e) { return false; }
+  }
+  function loadBeacon() {
+    var host = window.location.hostname;
+    // Only count the live site, not local previews or copies of the files.
+    if (host !== 'veri-group.com' && host !== 'www.veri-group.com') return;
+    if (document.querySelector('script[data-cf-beacon]')) return;
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
+    document.body.appendChild(s);
+  }
+
+  // The on/off control on the Cookie Policy page (ignored on every other page).
+  function initToggle() {
+    var btn = document.querySelector('[data-analytics-toggle]');
+    var status = document.querySelector('[data-analytics-status]');
+    if (!btn || !status) return;
+    function render(note) {
+      var off = isOptedOut();
+      status.textContent = (off ? 'Visitor statistics are switched off in this browser.'
+                                : 'Visitor statistics are switched on.') + (note ? ' ' + note : '');
+      btn.textContent = off ? 'Switch visitor statistics on' : 'Switch visitor statistics off';
+      btn.setAttribute('aria-pressed', off ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+      var turningOff = !isOptedOut();
+      if (!setOptedOut(turningOff)) {
+        render('Your browser is blocking storage, so we could not save this choice.');
+        return;
+      }
+      render(turningOff ? 'This applies from the next page you open.' : '');
+    });
+    btn.hidden = false;
+    render('');
+  }
+
+  function start() {
+    if (!isOptedOut()) loadBeacon();
+    initToggle();
+  }
+  if (document.readyState !== 'loading') start();
+  else document.addEventListener('DOMContentLoaded', start);
 })();
